@@ -1,0 +1,187 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.625rem;
+
+        /* Light Mode - Retro Colors (Sikkr's beautiful palette) */
+        --background: 0 0% 100%; /* White */
+        --foreground: 231 16% 22%; /* Main text */
+        --card: 0 0% 100%; /* White */
+        --card-foreground: 231 16% 22%; /* Main text */
+        --popover: 0 0% 100%; /* White */
+        --popover-foreground: 231 16% 22%; /* Main text */
+
+        /* PRIMARY - Retro blue! */
+        --primary: 235 43% 45%; /* Main brand */
+        --primary-foreground: 0 0% 100%; /* White text on primary */
+
+        /* Secondary */
+        --secondary: 210 33% 98%; /* Light gray */
+        --secondary-foreground: 231 16% 22%; /* Dark text */
+
+        /* Muted */
+        --muted: 210 33% 98%; /* Light background */
+        --muted-foreground: 240 8% 65%; /* Muted text */
+
+        /* Accent */
+        --accent: 210 33% 98%; /* Light background */
+        --accent-foreground: 231 16% 22%; /* Dark text */
+
+        /* Destructive */
+        --destructive: 0 84% 60%; /* Red */
+        --destructive-foreground: 0 0% 100%; /* White text */
+
+        /* Borders and inputs */
+        --border: 214 32% 91%; /* Light gray border */
+        --input: 214 32% 91%; /* Light gray input */
+        --ring: 235 43% 45%; /* Primary blue ring */
+
+        /* Chart colors */
+        --chart-1: 151 76% 41%; /* Green */
+        --chart-2: 213 94% 60%; /* Blue */
+        --chart-3: 252 87% 63%; /* Purple */
+        --chart-4: 38 92% 50%; /* Orange */
+        --chart-5: 0 84% 60%; /* Red */
+
+        /* Mandi-specific colors */
+        --mandi-green: 151 76% 41%; /* Fresh produce green */
+        --mandi-orange: 38 92% 50%; /* Ripe fruit orange */
+        --mandi-brown: 252 87% 63%; /* Earth purple */
+        --mandi-sky: 213 94% 60%; /* Sky blue */
+    }
+
+    .dark {
+        --radius: 0.625rem;
+
+        /* Dark Mode - Professional Dark Theme */
+        --background: 222 47% 11%; /* Dark blue-gray */
+        --foreground: 210 40% 98%; /* Light text */
+        --card: 222 47% 11%; /* Dark card */
+        --card-foreground: 210 40% 98%; /* Light text */
+        --popover: 222 47% 11%; /* Dark popover */
+        --popover-foreground: 210 40% 98%; /* Light text */
+
+        /* PRIMARY - Keep your retro blue! */
+        --primary: 235 43% 45%; /* Same brand color */
+        --primary-foreground: 0 0% 100%; /* White text */
+
+        /* Secondary */
+        --secondary: 215 25% 27%; /* Dark secondary */
+        --secondary-foreground: 210 40% 98%; /* Light text */
+
+        /* Muted */
+        --muted: 215 25% 27%; /* Dark muted */
+        --muted-foreground: 215 20% 65%; /* Medium text */
+
+        /* Accent */
+        --accent: 215 25% 27%; /* Dark accent */
+        --accent-foreground: 210 40% 98%; /* Light text */
+
+        /* Destructive */
+        --destructive: 0 72% 51%; /* Darker red */
+        --destructive-foreground: 0 0% 100%; /* White text */
+
+        /* Borders and inputs */
+        --border: 215 27% 47%; /* Dark borders */
+        --input: 215 27% 47%; /* Dark inputs */
+        --ring: 235 43% 45%; /* Keep blue ring */
+
+        /* Chart colors - Darker versions */
+        --chart-1: 151 76% 35%; /* Darker green */
+        --chart-2: 213 94% 51%; /* Darker blue */
+        --chart-3: 252 87% 58%; /* Darker purple */
+        --chart-4: 38 92% 44%; /* Darker orange */
+        --chart-5: 0 72% 51%; /* Darker red */
+
+        /* Mandi-specific colors - Dark mode */
+        --mandi-green: 151 76% 35%; /* Darker green */
+        --mandi-orange: 38 92% 44%; /* Darker orange */
+        --mandi-brown: 252 87% 58%; /* Darker purple */
+        --mandi-sky: 213 94% 51%; /* Darker blue */
+    }
+}
+
+@layer base {
+    * {
+        border-color: hsl(var(--border));
+        outline-color: hsl(var(--ring) / 0.5);
+    }
+
+    body {
+        background-color: hsl(var(--background));
+        color: hsl(var(--foreground));
+        font-feature-settings: "rlig" 1, "calt" 1;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Urdu font support */
+    .urdu-text {
+        font-family: "Noto Sans Urdu", "Arial", sans-serif;
+        direction: rtl;
+        text-align: right;
+    }
+
+    .mixed-text {
+        font-family: "Noto Sans Urdu", "Arial", sans-serif;
+    }
+
+    /* RTL support for forms */
+    .rtl-input {
+        direction: rtl;
+        text-align: right;
+    }
+
+    .ltr-input {
+        direction: ltr;
+        text-align: left;
+    }
+}
+
+@layer components {
+    /* Market-specific components */
+    .market-card {
+        background-color: hsl(var(--card));
+        border: 1px solid hsl(var(--border));
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        transition: all 0.2s ease;
+    }
+
+    .market-card:hover {
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        border-color: hsl(var(--primary) / 0.5);
+    }
+
+    .market-button {
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+    .market-button:hover {
+        transform: scale(1.05);
+    }
+
+    .market-button-primary {
+        background-color: hsl(var(--primary));
+        color: hsl(var(--primary-foreground));
+    }
+
+    .market-button-primary:hover {
+        background-color: hsl(var(--primary) / 0.9);
+    }
+
+    .market-button-secondary {
+        background-color: hsl(var(--secondary));
+        color: hsl(var(--secondary-foreground));
+    }
+
+    .market-button-secondary:hover {
+        background-color: hsl(var(--secondary) / 0.8);
+    }
+}
